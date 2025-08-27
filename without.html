@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Without Accommodation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 95%;
+            background: white;
+            margin: 20px auto;
+            padding: 20px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        
+        h2,
+        h3 {
+            color: #333;
+            text-align: center;
+        }
+        
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        input,
+        select {
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+        
+        #paymentAmount {
+            margin-top: 20px;
+            background: #e9fbe5;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            width: 40%;
+        }
+        
+        .buttonn {
+            display: inline-block;
+            background-color: #28a745;
+            color: white;
+            padding: 12px 20px;
+            font-size: 16px;
+            border: none;
+            text-align: center;
+            text-decoration: none;
+            width: 100%;
+            box-sizing: border-box;
+            border-radius: 5px
+        }
+        
+        button:hover,
+        .buttonn:hover {
+            background-color: rgb(93, 139, 0);
+        }
+        
+        .error {
+            color: red;
+            font-size: 0.85em;
+            margin-top: -5px;
+            margin-bottom: 5px;
+        }
+        /* ✅ Mobile-friendly adjustments */
+        
+        @media only screen and (max-width: 600px) {
+            .container {
+                padding: 10px;
+                margin: 10px;
+            }
+            input,
+            select {
+                font-size: 14px;
+                padding: 8px;
+            }
+            button,
+            .buttonn {
+                font-size: 15px;
+                padding: 10px;
+            }
+            label {
+                font-size: 14px;
+            }
+        }
+        
+        .other-details {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .other-details label {
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        
+        .other-details input,
+        .other-details select {
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        .button-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .button-row button {
+            display: inline-block;
+            flex: 1;
+            padding: 100px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            /* cursor: pointer; */
+            width: 40%;
+            /* optional for better control */
+            text-align: center;
+        }
+        /* Mobile responsive stacking */
+        
+        @media (max-width: 600px) {
+            .button-row {
+                flex-direction: column;
+            }
+            .button-row button,
+            .button-row .buttonn,
+            .button-row a {
+                width: 100%;
+                padding: 12px;
+                font-size: 16px;
+                text-decoration: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Registration Without Accommodation</h2>
+        <form id="withoutAccommodationForm">
+            <h3>Personal Details</h3>
+
+            <label for="fullname">Full Name (पूरा नाम) <span style="color: red;"> *</span></label>
+            <input type="text" id="fullname" name="main_fullname" placeholder="Full Name" required>
+
+            <label for="mobile">Mobile Number (मोबाइल नंबर) <span style="color: red;">*</span></label>
+            <input type="tel" id="mobile" maxlength="10" placeholder="Mobile Number" />
+            <span class="error" name="main_mobile" id="mobileError"></span>
+
+            <label for="whatsapp">WhatsApp Number (व्हाट्सएप नंबर) <span style="color: red;">*</span></label>
+            <input type="tel" id="whatsapp" maxlength="10" placeholder="WhatsApp Number" required>
+            <span id="whatsappError" name="main_whatsapp" class="error"></span>
+
+            <label for="email">Email (ईमेल)<span style="color: red;"> *</span></label>
+            <input type="email" id="email" name="main_email" placeholder="Email" required>
+
+            <label for="gender">Select Gender (लिंग)<span style="color: red;"> *</span></label>
+            <select placeholder="Gender" name="main_gender" id="gender" required>
+                <option value="" disabled selected hidden>Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+
+            <label for="dob${memberCount}">Date of Birth (जन्म तिथि)</label>
+            <input type="date" id="dob${memberCount}" required>
+            <label for="Vehicle">Type of food (खाने के प्रकार)<span style="color: red;"> *</span></label>
+            <select class="form-control" name="main_food" id="food" required>
+                <option value="Type of food" disabled selected hidden>Food</option>
+                   <option value="Gujrati">Gujrati
+                   </option>
+                   <option value="Shodh">Shodh
+                   </option>
+                   <option value="Sadharmi">Sadharmi
+                   </option>
+                </select>
+            <label for="address">Address (पता) <span style="color: red;"> *</span></label>
+            <input type="text" id="address" name="main_address" placeholder="Address" required>
+
+            <label for="pincode">City/Place (स्थान)<span style="color: red;"> *</span></label>
+            <input type="text" id="place" name="main_pincode" placeholder="Place" required>
+
+            <label for="place">Pincode (पिन कोड)<span style="color: red;"> *</span></label>
+            <input type="text" id="pincode" name="main_place" placeholder="Pincode" required>
+
+            <label for="state">State (राज्य) <span style="color: red;"> *</span></label>
+            <select class="form-control" id="state" name="main_state">
+                <option value="" disabled selected hidden>State</option>
+                <option value="Andhra Pradesh">Andhra Pradesh</option>
+                <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                <option value="Assam">Assam</option>
+                <option value="Bihar">Bihar</option>
+                <option value="Chhattisgarh">Chhattisgarh</option>
+                <option value="Goa">Goa</option>
+                <option value="Gujarat">Gujarat</option>
+                <option value="Haryana">Haryana</option>
+                <option value="Himachal Pradesh">Himachal Pradesh</option>
+                <option value="Jharkhand">Jharkhand</option>
+                <option value="Karnataka">Karnataka</option>
+                <option value="Kerala">Kerala</option>
+                <option value="Madhya Pradesh">Madhya Pradesh</option>
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Manipur">Manipur</option>
+                <option value="Meghalaya">Meghalaya</option>
+                <option value="Mizoram">Mizoram</option>
+                <option value="Nagaland">Nagaland</option>
+                <option value="Odisha">Odisha</option>
+                <option value="Punjab">Punjab</option>
+                <option value="Rajasthan">Rajasthan</option>
+                <option value="Sikkim">Sikkim</option>
+                <option value="Tamil Nadu">Tamil Nadu</option>
+                <option value="Telangana">Telangana</option>
+                <option value="Tripura">Tripura</option>
+                <option value="Uttar Pradesh">Uttar Pradesh</option>
+                <option value="Uttarakhand">Uttarakhand</option>
+                <option value="West Bengal">West Bengal</option>
+            </select>
+            <label for="bloodgroup">Blood Group (ब्लड ग्रुप)</label>
+            <select class="form-control" id="blood_group" name="main_blood_group">
+                <option value="" disabled selected hidden>Blood Group</option>
+                <option value="O positive">O positive</option>
+                <option value="O negative">O negative</option>
+                <option value="A positive">A positive</option>
+                <option value="A negative">A negative</option>
+                <option value="B positive">B positive</option>
+                <option value="B negative">B negative</option>
+                <option value="AB positive">AB positive</option>
+                <option value="AB negative">AB negative</option>
+             </select>
+            <label for="photo">Passport Size Photo: (पासपोर्ट साइज फोटो) <span style="color: red;"> *</span></label>
+            <input type="file" id="photo" class="form-control" name="main_image" accept=".png,.jpg,.jpeg" required />
+
+            <div id="photoPreviewBox" style="display: none; margin-top: 10px;">
+                <p><strong>Preview:</strong></p>
+                <img id="photoPreview" src="" alt="Photo Preview" style="max-width: 150px; border: 1px solid #ccc; border-radius: 8px;" />
+            </div>
+            <!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
+            <title>Multi Member Registration</title>
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    background-color: #f4f4f4;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    min-height: 100vh;
+                    padding: 20px;
+                    box-sizing: border-box;
+                }
+                
+                .container {
+                    background: white;
+                    padding: 20px;
+                    border-radius: 10px;
+                    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+                    width: 95%;
+                    max-width: 600px;
+                }
+                
+                h2 {
+                    text-align: center;
+                    margin-bottom: 20px;
+                    font-size: 24px;
+                }
+                
+                .form-group {
+                    margin-bottom: 15px;
+                    display: flex;
+                    flex-direction: column;
+                }
+                
+                label {
+                    margin-bottom: 5px;
+                    font-weight: bold;
+                    font-size: 16px;
+                }
+                
+                input,
+                select,
+                button {
+                    padding: 10px;
+                    font-size: 16px;
+                    border: 1px solid #ccc;
+                    border-radius: 5px;
+                }
+                
+                button {
+                    padding: 12px;
+                    font-size: 16px;
+                    border: 1px solid #ccc;
+                    border-radius: 5px;
+                    width: 100%;
+                    box-sizing: border-box;
+                }
+                
+                button:hover {
+                    background-color: #0056b3;
+                }
+                
+                .remove-btn {
+                    background-color: #dc3545;
+                    margin-top: 5px;
+                }
+                
+                .remove-btn:hover {
+                    background-color: #c82333;
+                }
+                /* ✅ Improved Mobile Responsive Styles */
+                
+                @media (max-width: 600px) {
+                    .container {
+                        width: 100%;
+                        padding: 15px;
+                        margin: 10px auto;
+                        box-sizing: border-box;
+                    }
+                    h2 {
+                        font-size: 20px;
+                    }
+                    label {
+                        font-size: 14px;
+                    }
+                    input,
+                    select,
+                    button {
+                        font-size: 15px;
+                        padding: 10px;
+                    }
+                    input,
+                    select {
+                        width: 100%;
+                        padding: 10px;
+                        font-size: 16px;
+                        border-radius: 5px;
+                        box-sizing: border-box;
+                    }
+                    input[type="date"] {
+                        appearance: none;
+                        -webkit-appearance: none;
+                        height: 45px;
+                        /* match other input fields */
+                    }
+                    button,
+                    .remove-btn {
+                        width: 100%;
+                    }
+                    .button-row {
+                        flex-direction: column;
+                    }
+                    .button-row button {
+                        width: 100%;
+                        padding: 10px;
+                    }
+                }
+            </style>
+            </head>
+
+            <body>
+
+                <div class="container">
+                    <h2>Multi Member Registration</h2>
+
+                    <!-- Member Forms Added Dynamically Here -->
+                    <div id="member-forms"></div>
+
+                    <button type="button" onclick="addMember()">+ Add Member</button>
+                    <!-- <button type="button" onclick="saveAllMembers()">Submit All</button> -->
+                </div>
+                <script>
+                    function validateMobile(input) {
+                        const index = input.id.replace('mobile', '');
+                        const errorSpan = document.getElementById(`mobileError${index}`);
+
+                        // Remove non-digit characters
+                        let value = input.value.replace(/[^0-9]/g, "");
+
+                        // Block first digit if not 6-9
+                        if (value.length === 1 && !/^[6-9]/.test(value)) {
+                            value = ""; // Clear invalid first digit
+                        }
+
+                        // Limit to 10 digits
+                        value = value.slice(0, 10);
+                        input.value = value;
+
+                        // Show error if incomplete or invalid
+                        if (value.length < 10) {
+                            errorSpan.textContent = "Mobile number must be 10 digits.";
+                        } else {
+                            errorSpan.textContent = "";
+                        }
+                    }
+
+
+                    function previewPhoto(event, index) {
+                        const file = event.target.files[0];
+                        const previewBox = document.getElementById(`photoPreviewBox${index}`);
+                        const previewImg = document.getElementById(`photoPreview${index}`);
+
+                        if (file) {
+                            previewImg.src = URL.createObjectURL(file);
+                            previewBox.style.display = 'block';
+                        } else {
+                            previewBox.style.display = 'none';
+                            previewImg.src = '';
+                        }
+                    }
+                    let memberCount = 0;
+                    const maxMembers = 6;
+
+                    function addMember() {
+                        if (memberCount >= maxMembers) {
+                            alert(`You can add a maximum of ${maxMembers} members.`);
+                            return;
+                        }
+
+                        memberCount++;
+
+                        // ✅ Form Creation
+                        const form = document.createElement('div');
+                        form.classList.add('form-group');
+                        form.innerHTML = `
+            <h3>Member ${memberCount}</h3>
+            <label for="fullname${memberCount}">Full Name</label>
+            <input type="text" id="fullname${memberCount}" name="member_fullname[]" placeholder="Enter Full Name" required>
+
+<label for="mobile${memberCount}">Mobile Number <span style="color:red;">*</span></label>
+<input type="text" id="mobile${memberCount}" name="member_mobile[]" placeholder="Mobile Number" maxlength="10" oninput="validateMobile(this)" />
+<span class="error" id="mobileError${memberCount}" style="color:red;font-size:14px;"></span>
+
+
+            <label for="gender${memberCount}">Select Gender</label>
+            <select name="member_gender[]" id="gender${memberCount}" required>
+                <option value="" disabled selected hidden>Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+    
+            </select>
+ <label for="food${memberCount}">Select food type</label>
+            <select name="member_food[]" id="food${memberCount}" required>
+                <option value="" disabled selected hidden>Gender</option>
+                <option value="Gujrati">Gujrati</option>
+                <option value="Shodh">Shodh</option>
+                <option value="Sadharmi">Sadharmi</option>
+    
+            </select>
+            <label for="dob${memberCount}">Date of Birth</label>
+            <input type="date" name="member_dob[]" id="dob${memberCount}" required>
+
+            <label for="photo${memberCount}">Passport Size Photo</label>
+           <input type="file" name="member_photo[]" id="photo${memberCount}" accept="image/*" required onchange="previewPhoto(event, ${memberCount})">
+<div id="photoPreviewBox${memberCount}" style="display:none; margin-top:10px;">
+    <img id="photoPreview${memberCount}" src="" alt="Photo Preview" style="max-width:100px; border-radius:8px;" />
+</div>
+
+            <button type="button" class="remove-btn" onclick="removeMember(this)">Remove</button>
+        `;
+
+                        // ✅ Form ko append karna
+                        document.getElementById('member-forms').appendChild(form);
+                    }
+
+                    function removeMember(button) {
+                        button.parentElement.remove();
+                        memberCount--;
+                    }
+
+                    function saveAllMembers() {
+                        let members = [];
+                        let processedCount = 0;
+
+                        for (let i = 1; i <= memberCount; i++) {
+                            const fullname = document.getElementById(`fullname${i}`) ?.value;
+                            const mobile = document.getElementById(`mobile${i}`) ?.value;
+                            const gender = document.getElementById(`gender${i}`) ?.value;
+                            const dob = document.getElementById(`dob${i}`) ?.value;
+                            const photo = document.getElementById(`photo${i}`) ?.files[0];
+
+                            if (!fullname || !mobile || !gender || !dob || !photo) {
+                                alert(`Please fill all details for Member ${i}`);
+                                return;
+                            }
+
+                            const reader = new FileReader();
+                            reader.onload = function(event) {
+                                members.push({
+                                    fullname,
+                                    mobile,
+                                    gender,
+                                    dob,
+                                    photo: event.target.result
+                                });
+
+                                processedCount++;
+                                if (processedCount === memberCount) {
+                                    localStorage.setItem('members', JSON.stringify(members));
+                                    alert("All Members Saved Successfully!");
+                                    window.history.back(); // Redirect to previous page
+                                }
+                            };
+                            reader.readAsDataURL(photo);
+                        }
+                    }
+                    document.getElementById('photo').addEventListener('change', function(event) {
+                        const file = event.target.files[0];
+                        const previewBox = document.getElementById('photoPreviewBox');
+                        const previewImg = document.getElementById('photoPreview');
+
+                        if (file) {
+                            previewImg.src = URL.createObjectURL(file);
+                            previewBox.style.display = 'block';
+                        } else {
+                            previewBox.style.display = 'none';
+                            previewImg.src = '';
+                        }
+                    });
+
+                    mobileInput.addEventListener("input", () => {
+                        mobileInput.value = mobileInput.value.replace(/[^0-9]/g, "").slice(0, 10); // Only digits & max 10
+
+                        const value = mobileInput.value;
+                        if (value.length < 10) {
+                            mobileError.textContent = "Mobile number must be 10 digits.";
+                        } else if (!/^[6-9]/.test(value)) {
+                            mobileError.textContent = "Mobile number must start with 6, 7, 8, or 9.";
+                        } else {
+                            mobileError.textContent = ""; // Clear if valid
+                        }
+                    });
+                </script>
+            </body>
+
+</html>
+
+<!-- Other Details -->
+<div class="other-details">
+    <h3>Other Details</h3>
+    <label for="Vehicle">Vehicle (आने का साधन)<span style="color: red;"> *</span></label>
+    <select class="form-control" name="main_vehicle" id="vehicle" required>
+                <option value="" disabled selected hidden>Vehicle</option>
+                   <option value="Bus">Bus (बस)
+                   </option>
+                   <option value="Train">Train (ट्रेन)
+                   </option>
+                   <option value="Own">Own (स्वयं)
+                   </option>
+                </select>
+    <!-- <label for="PNR Vehicle">PNR/Vehicle Number (पीएनआर/गाड़ी का नंबर)<span style="color: red;"> *</span></label>
+            <input type="text" placeholder="PNR Vehicle"> -->
+    <label>Arrival Date: (आने की तिथि)<span style="color: red;"> *</span></label>
+    <input type="date" name="main_arrivalDate" id="arrivalDate" min="2025-11-29" max="2025-12-05" required>
+    <label>Arrival Time: (आने का समय)</label>
+    <input type="time" name="main_arrivalTime">
+    <label>Departure Date: (जाने की तिथि) <span style="color: red;"> *</span></label>
+    <input type="date" name="main_departureDate" id="departureDate" min="2025-11-29" max="2025-12-05" required>
+    <label>Departure Time: (जाने का समय)</label>
+    <input type="time" name="main_departureTime">
+
+    <!-- Submit Button -->
+    <!-- <button class="btn">Save Form</button> -->
+    <!-- <a href="registration.html" class="buttonn">Save Form</a> -->
+    <div class="button-row">
+        <a href="#" id="saveFormBtn" class="buttonn">Calculate Payment</a>
+        <script>
+            document.getElementById("saveFormBtn").addEventListener("click", async function(event) {
+                event.preventDefault();
+
+                // Validate required fields
+                const requiredFields = [
+                    'fullname', 'mobile', 'whatsapp', 'email', 'gender', 
+                    'dob', 'food', 'address', 'place', 'pincode', 
+                    'state', 'photo'
+                ];
+
+                for (const fieldId of requiredFields) {
+                    const field = document.getElementById(fieldId);
+                    if (!field || !field.value) {
+                        alert(`Please fill in all required fields. Missing: ${fieldId}`);
+                        return;
+                    }
+                }
+
+                const formData = new FormData();
+                formData.append("registration_type", "without_accommodation"); // Fixed registration type
+
+                // Main member
+                formData.append("main_fullname", document.getElementById("fullname").value);
+                formData.append("main_mobile", document.getElementById("mobile").value);
+                formData.append("main_whatsapp", document.getElementById("whatsapp").value);
+                formData.append("main_email", document.getElementById("email").value);
+                formData.append("main_gender", document.getElementById("gender").value);
+                formData.append("main_dob", document.getElementById("dob").value);
+                formData.append("main_food", document.getElementById("food").value);
+                formData.append("main_address", document.getElementById("address").value);
+                formData.append("main_place", document.getElementById("place").value);
+                formData.append("main_pincode", document.getElementById("pincode").value);
+                formData.append("main_state", document.getElementById("state").value);
+                formData.append("main_blood_group", document.getElementById("blood_group").value);
+                
+                const photoInput = document.getElementById("photo");
+                if (photoInput && photoInput.files.length > 0) {
+                    formData.append("main_image", photoInput.files[0]);
+                }
+
+                // Calculate total members and payment
+                let totalMembers = 1; // Start with main member
+                const members = [];
+
+                // Add additional members if any
+                for (let i = 1; i <= 6; i++) {
+                    const fullname = document.getElementById(`fullname${i}`);
+                    if (fullname && fullname.value.trim() !== '') {
+                        totalMembers++;
+                        const member = {
+                            fullname: fullname.value,
+                            mobile: document.getElementById(`mobile${i}`)?.value || '',
+                            gender: document.getElementById(`gender${i}`)?.value || '',
+                            dob: document.getElementById(`dob${i}`)?.value || '',
+                            food: document.getElementById(`food${i}`)?.value || ''
+                        };
+
+                        // Add member photo if exists
+                        const photo = document.getElementById(`photo${i}`);
+                        if (photo && photo.files.length > 0) {
+                            // Store the photo file in FormData
+                            formData.append(`member_photos[${i-1}]`, photo.files[0]);
+                            
+                            // Store base64 photo in members array
+                            const reader = new FileReader();
+                            reader.onload = function(e) {
+                                member.photo = e.target.result;
+                                members.push(member);
+                                // Save to localStorage immediately after each member is processed
+                                localStorage.setItem("members", JSON.stringify(members));
+                            };
+                            reader.readAsDataURL(photo.files[0]);
+                        } else {
+                            members.push(member);
+                            // Save to localStorage immediately after each member is processed
+                            localStorage.setItem("members", JSON.stringify(members));
+                        }
+                    }
+                }
+
+                // Calculate payment
+                const regChargePerMember = 100;
+                const registrationFee = regChargePerMember * totalMembers;
+                const totalPayment = registrationFee;
+
+                // Save to localStorage for payment processing
+                localStorage.setItem("finalAmount", totalPayment);
+                localStorage.setItem("registration_type", "without_accommodation"); // Store registration type in localStorage
+
+                // Store main member data
+                const mainMemberData = {
+                    main_fullname: document.getElementById("fullname").value,
+                    main_mobile: document.getElementById("mobile").value,
+                    main_whatsapp: document.getElementById("whatsapp").value,
+                    main_email: document.getElementById("email").value,
+                    main_gender: document.getElementById("gender").value,
+                    main_dob: document.getElementById("dob").value,
+                    main_food: document.getElementById("food").value,
+                    main_address: document.getElementById("address").value,
+                    main_place: document.getElementById("place").value,
+                    main_pincode: document.getElementById("pincode").value,
+                    main_state: document.getElementById("state").value,
+                    main_blood_group: document.getElementById("blood_group").value
+                };
+
+                // Store main member photo if exists
+                if (photoInput && photoInput.files.length > 0) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        mainMemberData.main_image = e.target.result;
+                        localStorage.setItem("mainMemberData", JSON.stringify(mainMemberData));
+                        // Show payment details and redirect after photo is stored
+                        alert(
+                            `Total Payment: ₹${totalPayment}\n` +
+                            `Registration Fee: ₹${registrationFee} (${totalMembers} member(s))`
+                        );
+                        window.location.href = "summary.html";
+                    };
+                    reader.readAsDataURL(photoInput.files[0]);
+                } else {
+                    localStorage.setItem("mainMemberData", JSON.stringify(mainMemberData));
+                    // Show payment details and redirect if no photo
+                    alert(
+                        `Total Payment: ₹${totalPayment}\n` +
+                        `Registration Fee: ₹${registrationFee} (${totalMembers} member(s))`
+                    );
+                    window.location.href = "summary.html";
+                }
+            });
+        </script>
+
+        <!-- <button id="logoutButton" style="background-color: red; color: white; padding: 10px 20px; border: none; cursor: pointer;">
+        Logout
+    </button> -->
+    </div>
+</div>
+</form>
+</div>
+<script>
+    document.getElementById("arrivalDate").addEventListener("change", function() {
+        const arrivalDate = new Date(this.value);
+        const departureDateInput = document.getElementById("departureDate");
+
+        if (!isNaN(arrivalDate.getTime())) {
+            // Max allowed departure date
+            const maxDeparture = new Date("2025-12-05");
+
+            // Format arrival and max departure to yyyy-mm-dd
+            const minFormatted = arrivalDate.toISOString().split('T')[0];
+            const maxFormatted = maxDeparture.toISOString().split('T')[0];
+
+            // Set min and max attributes on departure date
+            departureDateInput.setAttribute("min", minFormatted);
+            departureDateInput.setAttribute("max", maxFormatted);
+
+            // Reset departure value if out of range
+            const currentDeparture = new Date(departureDateInput.value);
+            if (currentDeparture < arrivalDate || currentDeparture > maxDeparture) {
+                departureDateInput.value = "";
+            }
+        }
+    });
+    document.getElementById('photo').addEventListener('change', function(event) {
+        const file = event.target.files[0];
+        const previewBox = document.getElementById('photoPreviewBox');
+        const previewImg = document.getElementById('photoPreview');
+
+        if (file) {
+            previewImg.src = URL.createObjectURL(file);
+            previewBox.style.display = 'block';
+        } else {
+            previewBox.style.display = 'none';
+            previewImg.src = '';
+        }
+    });
+    const mobileInput = document.getElementById("mobile");
+    const mobileError = document.getElementById("mobileError");
+
+    mobileInput.addEventListener("input", () => {
+        mobileInput.value = mobileInput.value.replace(/[^0-9]/g, "").slice(0, 10); // Only digits & max 10
+
+        const value = mobileInput.value;
+        if (value.length < 10) {
+            mobileError.textContent = "Mobile number must be 10 digits.";
+        } else if (!/^[6-9]/.test(value)) {
+            mobileError.textContent = "Mobile number must start with 6, 7, 8, or 9.";
+        } else {
+            mobileError.textContent = ""; // Clear if valid
+        }
+    });
+    document.getElementById("whatsapp").addEventListener("input", function() {
+        const whatsapp = this.value.trim();
+        const error = document.getElementById("whatsappError");
+
+        // Allow only digits
+        this.value = whatsapp.replace(/[^0-9]/g, "").slice(0, 10);
+
+        // Check if starts with 6-9 and is 10 digits
+        if (!/^[6-9]\d{9}$/.test(this.value)) {
+            error.textContent = "WhatsApp number must start with 6-9 and be 10 digits.";
+        } else {
+            error.textContent = "";
+        }
+    });
+
+    document.addEventListener("DOMContentLoaded", function() {
+        // Mobile & WhatsApp: Only allow digits and ensure 10-digit length
+        document.getElementById("mobile").addEventListener("input", function(e) {
+            this.value = this.value.replace(/[^0-9]/g, "").slice(0, 10);
+            if (!/^[6789]/.test(this.value) && this.value.length > 0) {
+                this.value = "";
+                alert("Mobile number must start with 6, 7, 8, or 9.");
+            }
+        });
+
+        document.getElementById("whatsapp").addEventListener("input", function(e) {
+            this.value = this.value.replace(/[^0-9]/g, "").slice(0, 10);
+            if (!/^[6789]/.test(this.value) && this.value.length > 0) {
+                this.value = "";
+                alert("WhatsApp number must start with 6, 7, 8, or 9.");
+            }
+        });
+
+        // Full Name: Only allow letters and spaces
+        document.getElementById("fullname").addEventListener("input", function(e) {
+            this.value = this.value.replace(/[^A-Za-z\s]/g, "");
+        });
+
+        // Address: Only allow letters and spaces
+        document.getElementById("address").addEventListener("input", function(e) {
+            this.value = this.value.replace(/[^A-Za-z\s]/g, "");
+        });
+
+        // Place: Only allow letters and spaces
+        document.getElementById("place").addEventListener("input", function(e) {
+            this.value = this.value.replace(/[^A-Za-z\s]/g, "");
+        });
+
+        // Pincode: Only allow exactly 6 digits
+        document.getElementById("pincode").addEventListener("input", function(e) {
+            this.value = this.value.replace(/[^0-9]/g, "").slice(0, 6);
+        });
+
+        // Email: Allow only valid format
+        document.getElementById("email").addEventListener("blur", function() {
+            let emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (!emailRegex.test(this.value)) {
+                alert("Enter a valid email address.");
+                this.value = "";
+            }
+        });
+
+        // Generate a Registration ID
+        function generateRegID() {
+            return "REG-" + Math.floor(100000 + Math.random() * 900000);
+        }
+
+        // Form Submission with Validation
+        document.getElementById("saveFormBtn").addEventListener("click", function(event) {
+            event.preventDefault();
+
+            const fullname = document.getElementById("fullname").value;
+            const mobile = document.getElementById("mobile").value;
+            const whatsapp = document.getElementById("whatsapp").value;
+            const email = document.getElementById("email").value;
+            const gender = document.getElementById("gender").value;
+            const dob = document.getElementById("dob").value;
+            const address = document.getElementById("address").value;
+            const place = document.getElementById("place").value;
+            const state = document.getElementById("state").value;
+            const pincode = document.getElementById("pincode").value;
+            const vehicle = document.getElementById("vehicle").value;
+            const arrivalDate = document.getElementById("arrivalDate").value;
+            const departureDate = document.getElementById("departureDate").value;
+            const photo = document.getElementById("photo").value;
+            const reg_id = generateRegID();
+
+            if (!fullname || !mobile || !whatsapp || !email || !arrivalDate || !departureDate || !photo || !gender || !gender || !dob || !address || !place || !state || !pincode || !vehicle) {
+                alert("⚠️ Please fill all required fields before submitting!");
+                return;
+            }
+
+            // alert("✅ Registration Successful! Your Registration ID: " + reg_id);
+            window.location.href = "summary.html";
+        });
+    });
+    document.getElementById("logoutButton").addEventListener("click", function() {
+        window.location.href = "index.html";
+    });
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const formElements = document.querySelectorAll("input, select, textarea");
+
+        formElements.forEach(element => {
+            if (localStorage.getItem(element.id)) {
+                element.value = localStorage.getItem(element.id);
+            }
+
+            element.addEventListener("input", function() {
+                localStorage.setItem(element.id, this.value);
+            });
+        });
+    });
+</script>
+<script>
+    document.getElementById("saveFormBtn").addEventListener("click", function(event) {
+        event.preventDefault();
+
+        const arrivalDate = new Date(document.getElementById("arrivalDate").value);
+        const departureDate = new Date(document.getElementById("departureDate").value);
+
+        if (isNaN(arrivalDate) || isNaN(departureDate)) {
+            alert("Please select valid arrival and departure dates.");
+            return;
+        }
+
+        const numberOfDays = Math.max(1, Math.ceil((departureDate - arrivalDate) / (1000 * 60 * 60 * 24)));
+        const baseRate = 300;
+        let totalMembers = 1;
+
+        for (let i = 1; i <= 6; i++) {
+            if (document.getElementById(`fullname${i}`)) {
+                totalMembers++;
+            }
+        }
+
+        const totalPayment = baseRate * numberOfDays * totalMembers;
+        const paymentDisplay = document.getElementById("paymentDisplay");
+        paymentDisplay.innerText = `Total Payment: ₹${totalPayment} (for ${totalMembers} member(s) × ${numberOfDays} day(s))`;
+        paymentDisplay.style.display = "block";
+    });
+    document.getElementById("saveFormBtn").addEventListener("click", async function(event) {
+        event.preventDefault();
+
+        const formData = new FormData();
+        const members = [];
+
+        // 👤 Main Member
+        const mainMember = {
+            fullname: document.getElementById("fullname").value,
+            mobile: document.getElementById("mobile").value,
+            whatsapp: document.getElementById("whatsapp").value,
+            email: document.getElementById("email").value,
+            gender: document.getElementById("gender").value,
+            dob: document.getElementById("dob").value,
+            address: document.getElementById("address").value,
+            place: document.getElementById("place").value,
+            pincode: document.getElementById("pincode").value,
+            state: document.getElementById("state").value,
+            blood_group: document.getElementById("blood_group").value
+        };
+
+        members.push(mainMember);
+        formData.append(`photo`, document.getElementById("photo").files[0]);
+        formData.append(`members[0][photo]`, document.getElementById("photo").files[0]);
+
+        // ➕ Add Additional Members
+        for (let i = 1; i <= 6; i++) {
+            const fullname = document.getElementById(`fullname${i}`);
+            const mobile = document.getElementById(`mobile${i}`);
+            const gender = document.getElementById(`gender${i}`);
+            const dob = document.getElementById(`dob${i}`);
+            const photo = document.getElementById(`photo${i}`);
+
+            if (fullname && fullname.value) {
+                members.push({ 
+                    fullname: fullname.value,
+                    mobile: mobile ?.value || "",
+                    whatsapp: "",
+                    email: "",
+                    gender: gender ?.value || "",
+                    dob: dob ?.value || "",
+                    address: "",
+                    place: "",
+                    pincode: "",
+                    state: "",
+                    blood_group: ""
+                });
+
+                if (photo && photo.files.length > 0) {
+                    formData.append(`members[${i-1}][photo]`, photo.files[0]);
+                }
+            }
+        }
+    });
+</script>
+<script>
+function handlePaymentSuccess() {
+    const formData = new FormData();
+    formData.append('registration_type', 'without_accommodation'); // Fixed registration type
+
+    // Add all form fields
+    formData.append('main_fullname', document.getElementById('fullname').value);
+    formData.append('main_mobile', document.getElementById('mobile').value);
+    formData.append('main_whatsapp', document.getElementById('whatsapp').value);
+    formData.append('main_email', document.getElementById('email').value);
+    formData.append('main_gender', document.getElementById('gender').value);
+    formData.append('main_dob', document.getElementById('dob').value);
+    formData.append('main_food', document.getElementById('food').value);
+    formData.append('main_address', document.getElementById('address').value);
+    formData.append('main_place', document.getElementById('place').value);
+    formData.append('main_pincode', document.getElementById('pincode').value);
+    formData.append('main_state', document.getElementById('state').value);
+    formData.append('main_blood_group', document.getElementById('blood_group').value);
+    formData.append('main_vehicle', document.getElementById('vehicle').value);
+    formData.append('main_arrival_date', document.getElementById('arrivalDate').value);
+    formData.append('main_departure_date', document.getElementById('departureDate').value);
+    
+    const photoInput = document.getElementById('photo');
+    if (photoInput && photoInput.files.length > 0) {
+        formData.append('main_image', photoInput.files[0]);
+    }
+    
+    formData.append('total_payment', localStorage.getItem('finalAmount'));
+
+    // Add additional members if any
+    const members = JSON.parse(localStorage.getItem('members') || '[]');
+    formData.append('members', JSON.stringify(members));
+
+    // Send data to server
+    fetch('save_registration.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('Registration completed successfully! Your Registration Number: ' + data.registration_no);
+            window.location.href = 'success.html';
+        } else {
+            alert('Error: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('An error occurred while saving the registration.');
+    });
+}
+
+// Add this to your existing payment success handler
+function onPaymentSuccess() {
+    handlePaymentSuccess();
+}
+</script>
+</body>
+
+</html>

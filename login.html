@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+  <title>User Registration - OTP Verification</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      font-weight: 500;
+      margin: 10px 0 5px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+      margin-bottom: 10px;
+      transition: border 0.2s;
+    }
+
+    input:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover {
+      background-color: #0056b3;
+    }
+
+    .btn:disabled {
+      background-color: #cccccc;
+      cursor: not-allowed;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #timer {
+      font-size: 14px;
+      color: #dc3545;
+      margin-top: 10px;
+    }
+
+    #recaptcha-container {
+      margin: 10px 0;
+    }
+
+    .error-message {
+      color: #dc3545;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .accommodation-buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .accommodation-buttons .btn {
+      width: 48%;
+      background-color: #28a745;
+    }
+
+    .accommodation-buttons .btn:hover {
+      background-color: #218838;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 20px;
+        border-radius: 12px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      .accommodation-buttons {
+        flex-direction: column;
+      }
+
+      .accommodation-buttons .btn {
+        width: 100%;
+      }
+    }
+    body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  width: 100vw;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}
+
+h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  text-align: left;
+  font-weight: 500;
+  margin: 10px 0 5px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+  transition: border 0.2s;
+}
+
+input:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn:hover {
+  background-color: #0056b3;
+}
+
+.btn:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.hidden {
+  display: none;
+}
+
+#error-message,
+.error-message {
+  color: #dc3545;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+#timer {
+  font-size: 14px;
+  color: #dc3545;
+  margin-top: 10px;
+}
+
+#recaptcha-container {
+  margin: 10px 0;
+}
+
+.accommodation-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.accommodation-buttons .btn {
+  width: 48%;
+  background-color: #28a745;
+}
+
+.accommodation-buttons .btn:hover {
+  background-color: #218838;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  input,
+  .btn {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .accommodation-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .accommodation-buttons .btn {
+    width: 100%;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <div id="mainContent">
+    <div class="container">
+      <h2>Mobile Number Registration</h2>
+
+      <label for="mobile">Mobile (मोबाइल नंबर) *</label>
+      <input type="text" id="mobile" placeholder="Enter mobile number" />
+      <div id="recaptcha-container"></div>
+      <div id="error-message" class="error-message"></div>
+      <button class="btn" id="sendOtpBtn" onclick="sendOTP()">Send OTP</button>
+
+      <div id="otpSection" class="hidden">
+        <label for="otp">Enter OTP</label>
+        <input type="text" id="otp" placeholder="Enter OTP" />
+        <button class="btn" id="verifyOtpBtn" onclick="verifyOTP()">Verify OTP</button>
+        <p id="timer"></p>
+        <button class="btn hidden" id="resendOtpBtn" onclick="sendOTP()">Resend OTP</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="accommodationSection" class="hidden">
+    <div class="container">
+      <h2>Choose Accommodation</h2>
+      <div class="accommodation-buttons">
+        <button class="btn" onclick="chooseAccommodation(true)">With Accommodation</button>
+        <button class="btn" onclick="chooseAccommodation(false)">Without Accommodation</button>
+      </div>
+    </div>
+  </div>
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.4.0/firebase-app.js';
+    import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from 'https://www.gstatic.com/firebasejs/10.4.0/firebase-auth.js';
+  
+    const firebaseConfig = {
+      apiKey: "AIzaSyD5fog12daZ3A5jEj5bnCkzw5xesubQVZU",
+      authDomain: "neemuch-mandir.firebaseapp.com",
+      projectId: "neemuch-mandir",
+      storageBucket: "neemuch-mandir.appspot.com",
+      messagingSenderId: "323901240705",
+      appId: "1:323901240705:web:906f28ba3266c10de5a480",
+      measurementId: "G-PS7Z3JD8DZ"
+    };
+  
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+  
+    let recaptchaVerifier;
+    let confirmationResult;
+    let countdown;
+    let otpAlreadySent = false;
+  
+    window.onload = () => {
+      setupRecaptcha();
+    };
+  
+    function setupRecaptcha() {
+      if (recaptchaVerifier) return;
+      recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
+        size: 'normal',
+        callback: () => {
+          document.getElementById('sendOtpBtn').disabled = false;
+        },
+        'expired-callback': () => {
+          document.getElementById('sendOtpBtn').disabled = true;
+        }
+      });
+      recaptchaVerifier.render();
+    }
+  
+    function showError(msg) {
+      const errDiv = document.getElementById('error-message');
+      errDiv.textContent = msg;
+      errDiv.classList.remove('hidden');
+    }
+  
+    function clearError() {
+      const errDiv = document.getElementById('error-message');
+      errDiv.textContent = '';
+      errDiv.classList.add('hidden');
+    }
+  
+    window.sendOTP = async () => {
+      const mobile = document.getElementById('mobile').value;
+      const phone = `+91${mobile}`;
+  
+      if (mobile.length !== 10 || isNaN(mobile)) {
+        return showError("Enter a valid 10-digit mobile number.");
+      }
+  
+      clearError();
+      const btn = document.getElementById('sendOtpBtn');
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+  
+      try {
+        if (!otpAlreadySent) {
+          confirmationResult = await signInWithPhoneNumber(auth, phone, recaptchaVerifier);
+          otpAlreadySent = true;
+  
+          // Hide reCAPTCHA after first OTP
+          document.getElementById("recaptcha-container").style.display = "none";
+        }
+  
+        document.getElementById("otpSection").classList.remove("hidden");
+        btn.textContent = "Send OTP";
+        startTimer();
+      } catch (error) {
+        handleOTPError(error);
+        btn.disabled = false;
+        btn.textContent = "Send OTP";
+      }
+    };
+  
+    function startTimer() {
+      let timeLeft = 30;
+      document.getElementById("resendOtpBtn").classList.add("hidden");
+      document.getElementById("timer").innerText = `Time left: ${timeLeft}s`;
+  
+      if (countdown) clearInterval(countdown);
+      countdown = setInterval(() => {
+        timeLeft--;
+        document.getElementById("timer").innerText = `Time left: ${timeLeft}s`;
+        if (timeLeft <= 0) {
+          clearInterval(countdown);
+          document.getElementById("timer").innerText = "Time expired!";
+          document.getElementById("resendOtpBtn").classList.remove("hidden");
+        }
+      }, 1000);
+    }
+  
+    window.verifyOTP = async () => {
+      const otp = document.getElementById("otp").value;
+      if (otp.length !== 6 || isNaN(otp)) return showError("Enter a valid 6-digit OTP.");
+  
+      clearError();
+      const btn = document.getElementById("verifyOtpBtn");
+      btn.disabled = true;
+      btn.textContent = "Verifying...";
+  
+      try {
+        const result = await confirmationResult.confirm(otp);
+        if (countdown) clearInterval(countdown);
+  
+        const user = result.user;
+        const token = await user.getIdToken();
+  
+        sessionStorage.setItem('firebaseToken', token);
+        localStorage.setItem('userPhone', user.phoneNumber);
+  
+        document.getElementById("mainContent").classList.add("hidden");
+        document.getElementById("accommodationSection").classList.remove("hidden");
+        document.getElementById("accommodationSection").scrollIntoView({ behavior: 'smooth' });
+      } catch (error) {
+        handleOTPError(error);
+        btn.disabled = false;
+        btn.textContent = "Verify OTP";
+      }
+    };
+  
+    function handleOTPError(error) {
+      console.error(error);
+      if (error.code === 'auth/too-many-requests') {
+        showError("Too many attempts. Please try again later.");
+      } else if (error.code === 'auth/invalid-phone-number') {
+        showError("Invalid phone number format.");
+      } else if (error.code === 'auth/code-expired') {
+        showError("OTP expired. Please request a new one.");
+      } else if (error.code === 'auth/invalid-verification-code') {
+        showError("Incorrect OTP. Please try again.");
+      } else {
+        showError("Verification failed. Try again.");
+      }
+    }
+    window.chooseAccommodation = (withAccommodation) => {
+      window.location.href = withAccommodation ? 'with.html' : 'without.html';
+    };
+  </script>
+</body>
+</html>

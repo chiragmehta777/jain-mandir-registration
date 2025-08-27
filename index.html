@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jain Mandir</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .contact {
+            background: #ffffff;
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact h2 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+        
+        .contact p {
+            font-size: 16px;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            line-height: 1.6;
+        }
+        
+        .contact .contact-details {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            margin-top: 40px;
+            gap: 30px;
+        }
+        
+        .contact .box {
+            flex: 1 1 250px;
+            padding: 20px;
+            background-color: #f7f7f7;
+            border-radius: 10px;
+            box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .contact .box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .contact .box h4 {
+            font-size: 20px;
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+        
+        .contact .box p {
+            color: #333;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+        /* Responsive Design */
+        
+        @media (max-width: 768px) {
+            .contact .contact-details {
+                flex-direction: column;
+                align-items: center;
+            }
+            .contact h2 {
+                font-size: 26px;
+            }
+            .contact .box {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-text {
+                font-size: 24px;
+                text-align: center;
+            }
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            .navbar a {
+                padding: 8px 0;
+                display: block;
+            }
+            .hero-section img {
+                width: 100%;
+                height: auto;
+            }
+            .location-date {
+                flex-direction: column;
+                gap: 20px;
+                padding: 15px;
+                text-align: center;
+            }
+            .location-date>div {
+                width: 100%;
+            }
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: url('https://webdada.sanghtech.com/member_displayimages/i5_1732529086BUqKR7JYPr.png') repeat-x;
+            background-size: contain;
+            animation: scrollBackground 10s linear infinite;
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                height: 180px;
+                /* chhoti height for mobile */
+            }
+            .hero::before {
+                background-size: 300px auto;
+                /* chhoti image size */
+            }
+        }
+        
+        @keyframes scrollBackground {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(-50%);
+            }
+        }
+        /* Slow down */
+        
+        .hero::before {
+            animation: scrollBackground 20s linear infinite;
+        }
+        .header .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.header nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 0;
+    margin: 10px 0;
+    list-style: none;
+}
+
+.header nav ul li a {
+    text-decoration: none;
+    font-weight: bold;
+    color: #333;
+}
+.header .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.header nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+    flex-wrap: nowrap; /* FORCE ek line me rakhna */
+}
+
+.header nav ul li a {
+    text-decoration: none;
+    font-weight: bold;
+    color: #333;
+}
+.about .container {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    background: #fff;
+    border-radius: 10px;
+    margin: 10px auto;
+}
+.about {
+    padding: 10px 0;
+}
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h2>Jain Mandir Neemuch</h2>
+            <nav>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <!-- <li><a href="#registration">Registration</a></li> -->
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="hero"></section>
+    <marquee behavior="scroll" direction="left" scrollamount="10">
+        जैन मंदिर नीमच में आपका स्वागत है !!!
+    </marquee>
+    <div class="event-box2">
+        <div class="event-details">
+            <span>📍 <strong>Neemuch, Madhya Pradesh</strong></span>
+            <span>📅 <strong>29 November 2025   to 5 December 2025</strong></span>
+        </div>
+        <div class="registration-buttons">
+            <a href="login.html" class="register-btn green" target="_blank">Registration From<br> पंजीयन फ़ॉर्म</a>
+            <!-- <a href="login3.html" class="button" target="_blank">Registration Without accommodation <br> पंजीयन बिना आवास व्यवस्था के</a>    -->
+            <button class="register-btn red">View Your Details <br> अपना विवरण देखें</button>
+        </div> 
+    </div>
+    <!-- Venue Details -->
+    <div class="event-box">
+        <h3>Venue (स्थान) - <span>Shree Mahaveer Digamber Jain Mandir, Neemuch, Madhya pradesh</span></h3>
+        <p>श्री महावीर दिगम्बर जैन मंदिर, नीमच, मध्य प्रदेश</p>
+        <h3>About Event (आयोजन के बारे में) - </h3>
+        <p>Panchkalyanak is a set of five auspicious events in the life of a Tirthankar in Jainism. These events are celebrated in Jain festivals. The Panchkalyanak Pratishtha Mahotsav is a particularly important festival for Jains, where statues of Tirthankars
+            are brought in and worshipped as if they are present.</p>
+            <p>पंचकल्याणक जैन धर्म में तीर्थंकर के जीवन में होने वाली पांच शुभ घटनाओं का समूह है। ये घटनाएं जैन त्योहारों में मनाई जाती हैं। पंचकल्याणक प्रतिष्ठा महोत्सव जैनियों के लिए विशेष रूप से महत्वपूर्ण त्योहार है, जहां तीर्थंकरों की प्रतिमाएं लाई जाती हैं और उनकी पूजा की जाती है जैसे कि वे मौजूद हों।</p>
+        <h3 class="registration-heading">आवास पंजीकरण के संबंध में दिशानिर्देश</h3>
+        <h3 class="bold-text">Guidelines Regarding Accommodation Registration</h3>
+        <ul>
+            <!-- <li><b>Registration Fee:</b>Registration is mandatory for every Sadharmi, whose registration fees is ₹100 per person. fee is nonrefundable.</li>
+            <li> प्रत्येक साधर्मी के लिए पंजीकरण अनिवार्य है, जिसके लिए पंजीयन शुल्क ₹100 प्रति व्यक्ति है । शुल्क रिफ़ंडेबल नहीं है ।</li>
+            <li><b>Accommodation Booking:</b> Required in advance at the time of registration.</li>
+            <li><b>One Mobile, One Registration:</b> You can register only once using a single mobile number.</li>
+            <li><b>Includes:</b> Accommodation, food, and transport to the venue.</li>
+            <li><b>General Stay:</b> ₹500 per person, <b>Hotel Room:</b> ₹400 per person per day.</li>
+            <li><b>Food Preferences:</b> Mention preferences in the registration form.</li>
+            <li><b>Children Below 8 Years:</b> No charges for registration or accommodation.</li>
+            <li><b>Aadhaar Verification:</b> Enter Aadhaar details correctly before payment.</li>
+            <li><b>Photo Upload:</b> Only passport-size photo should be uploaded during registration.</li>
+            <li><b>Group Accommodation:</b> If you and your friend/family have separate registrations, inform us via helpline with your Registration ID to allocate nearby accommodation.</li>
+            <li><b>No Changes After Registration:</b> You cannot increase or decrease the number of members after registration.</li>
+            <li><b>Accommodation Available:</b> From 9th January 2025 to 15th January 2025.</li>
+            <li><b>Early Arrivals:</b> Those arriving before the event must arrange their own stay or contact the Accommodation Office.</li>
+            <li><b>Refund Policy:</b> If you want a refund of your accommodation fee, collect it from the daan counter on the day of departure.</li> -->
+           <li>1- प्रत्येक साधर्मी के लिए पंजीकरण अनिवार्य है, जिसके लिए पंजीयन शुल्क ₹100 प्रति व्यक्ति है । शुल्क रिफ़ंडेबल नहीं है ।
+Registration is mandatory for every Sadharmi, whose registration fees is ₹100 per person. fee is nonrefundable.</li>
+<li>2 - आवास की आवश्यकता वाले साधर्मियों को पंजीकरण के समय अपना आवास पहले से बुक करवाना होगा।
+Sadharmis, who require accommodation (Stay) facility, have to book their accommodation in advance, at the time of Registration.</li>
+<li>3 - एक मोबाइल नंबर से एक बार ही पंजीकरण कर सकते है ।
+You are allowed to register only once using a single mobile number.</li>
+<li>4 - पंजीयन सम्पूर्ण कार्यक्रम में आवास एवं भोजन व्यवस्था तथा आवास से कार्यक्रम स्थल तक यातायात व्यवस्था के लिए मान्य होगा।
+Registration will be valid for accommodation and food arrangements for the entire program and also for transportation arrangements from accommodation to the venue of the program.</li>
+<li>5 - आवास में आपको जनरल व्यवस्था चाहिए तो मात्र ₹500 प्रतिव्यक्ति, और विशेष व्यवस्था (होटल रूम) के लिए ₹400 रूपये प्रतिदिन प्रतिव्यक्ति शुल्क देना होगा। 
+If you want general accommodation then you will have to pay ₹500 rupees per person only, and (hotel room) ₹400 per person per day for executive accommodation.</li>
+<li>6 - रजिस्ट्रेशन में आप अपनी और आपके साथ आने वाले सधर्मीजनों की भोजन संबंधी प्राथमिकता भी जरूर बतायें। जो शोध भोजन करते हैं उनकी अलग से व्यवस्था की गई है ।
+Do share yours and accompanying “Sadharmi” person's food preference in the registration form. We are arranging separate facility for "SHODH" as well. </li>
+<li>7 - आठ साल से कम उम्र के बच्चे का रजिस्ट्रेशन और आवास का कोई शुल्क नहीं है ।
+There are no charges for registration or accommodation for children under 8 years of age.</li>
+<li>8 - मोबाइल वेरिफिकेशन के बाद फॉर्म में अपनी और जो साधर्मी आपके साथ आ रहे है, उनकी भी जानकारी आधार कार्ड के अनुसार भर देवें, और उसके बाद रजिस्ट्रेशन और आवास की सहयोग राशि जमा करायें, तभी पंजीकरण पूर्ण माना जायेगा, अन्यथा आपका पंजीकरण पूर्ण नही माना जायेगा।
+After mobile verification, enter your details and those of the accompanying person “Sadharmi” in the form as per adhaar card. Following this, finalize the registration and submit the deposit. Only then the registration will be deemed valid.</li>
+<li>9 - पंजीकरण में पासपोर्ट साइज की फोटो ही अपलोड करें।
+Upload only passport size photo during registration.</li>
+<li>10 - आपके साथ मित्र पंचकल्याणक प्रतिष्ठा महोत्सव में आ रहे हैं, एवं उनका पंजीकरण अलग हुआ है तो आप अपनी और उनकी रजिस्ट्रेशन आईडी (Registration I'd), हमारे रजिस्ट्रेशन अथवा आवास हेल्पलाइन नम्बर पर कॉल करके हमको अवगत करा देवें, जिससे आवास आवंटन के समय आपको और आपके मित्र/ परिवारीजनों को उचित आवास समीप में ही आवंटित किया जा सकेगा।
+If your friend is accompanying you to the PanchKalyanak Pratishtha Mahotsav and his registration is separate, please inform us of your and his Registration Id by calling on our registration or housing helpline number, so that at the time of housing allotment suitable housing can be allotted to you and your friend/family members nearby.</li>
+<li>11 - पंजीकरण करने के बाद आप उसमें सदस्यों की संख्या कम या ज्यादा नहीं कर सकते है।
+After completing the registration, it is not possible to adjust or alter the number of members, either by increasing or decreasing.</li>
+<li>12 - कार्यक्रम हेतु आवास 9 जनवरी 2025 से 15 जनवरी 2025 तक उपलब्ध कराया जायेगा।
+Accommodation will be available from 9th January 2025 to Evening of 15th January 2025 for the program.</li>
+<li>13 - उपरोक्त तिथि से पहले आने वाले साधर्मियों को अपने आवास की व्यवस्था स्वयं करनी होगी, अथवा सहायता के लिए आवास कार्यालय में फोन कर सकते हैं ।
+Sadharmis arriving before the above date, need to do their stay arrangement on their own or contact to Accommodation Office for any help.</li>
+<li>14. यदि आपको अपनी आवास पंजीयन की राशि वापिस चाहिए तो आप यह राशि दान काउन्टर से प्राप्त कर सकते हैं। यह राशि आपके प्रस्थान दिवस पर ही मिलेगी । 
+If you want your accommodation registration fee to be refunded, please collect it from daan counter. This fee will be refunded only at the day of your departure.</li>
+<li>15 - प्रत्येक साधर्मी को पंजीकरण के बाद कार्यक्रम के कुछ समय पहले रजिस्टर्ड मोबाइल नम्बर और ईमेल पर आवास बुकिंग की जानकारी भेज दी जायेगी।
+After registration, all information about accommodation will be sent to every Sadharmi’s mobile number and email shortly before the program.</li>
+        </ul>
+        <p><b>Helpline Phone Number:</b> 9752447623 (Vaibhav Vinayaka)</p>
+    </div>
+    <!-- About -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About Us</h2>
+            <p>We are a creative platform showcasing amazing artworks.</p>
+        </div>
+    </section>
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <div class="contact-card">
+            <h2>Contact Us</h2>
+            <p class="email">vaibhav.vinayaka@gmail.com</p>
+            <p>Helpline Phone Number:<br>9752447623 (Vaibhav Vinayaka)</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; Thank you for connecting with us </p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
